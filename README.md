@@ -13,7 +13,7 @@ No npm packages are required. The server listens only on your own computer and o
 
 ## What works without a website account
 
-- **Public crawl:** starts automatically on first open. It reads robots.txt and sitemap where available, crawls up to 40 public pages, and checks title and description lengths, H1 structure, canonical tags, image alt attributes, duplicate titles, HTTP errors and internal links. It does not modify the site. Blocked URLs in robots.txt are skipped. Results are cached locally for 12 hours; use **Re-crawl 40 pages** to update sooner.
+- **Public crawl:** starts automatically on first open. It reads robots.txt and sitemap where available, crawls up to 100 public pages, and checks title and description lengths, H1 structure, canonical tags, image alt attributes, duplicate titles, HTTP errors and internal links. It does not modify the site. Blocked URLs in robots.txt are skipped. Results are cached locally for 12 hours; use **Re-crawl 100 pages** to update sooner.
 - **PageSpeed Insights:** runs a mobile Lighthouse lab test for the homepage when you refresh public data. This is a synthetic test, not actual visitor experience. Google’s shared no-key quota was exceeded during setup, so add a personal key for fresh results: create a key in Google Cloud, enable PageSpeed Insights API, then set `PAGESPEED_API_KEY` in `.env` and restart the app.
 - **DataForSEO:** optional paid API estimates for organic monthly traffic, keyword rankings/search volume, backlinks and referring domains. Refresh is manual, results are cached locally for 12 hours, and the app asks before making an API refresh when credentials are present. API costs depend on the provider/account and should be checked before use.
 

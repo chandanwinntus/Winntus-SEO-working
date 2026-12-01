@@ -78,12 +78,12 @@ async function renderAudit(data){
 function filterIssues(){const query=$('#issue-search').value.trim().toLowerCase();document.querySelectorAll('#issue-list details.issue').forEach(item=>{item.hidden=!item.dataset.search.includes(query);});}
 
 async function runAudit(force=true,quiet=false){
- const button=$('#run-audit'),issueList=$('#issue-list');button.disabled=true;button.textContent=force?'Crawling…':'Loading audit…';issueList.classList.add('is-auditing');$('#crawl-note').textContent=force?'Fetching public same-domain pages. This can take a minute.':'Loading saved crawl or checking the public site.';
+ const button=$('#run-audit'),issueList=$('#issue-list');button.disabled=true;button.textContent=force?'Crawling…':'Loading audit…';issueList.classList.add('is-auditing');$('#crawl-note').textContent=force?'Fetching public same-domain pages. This may take several minutes.':'Loading saved crawl or checking the public site.';
  try{
    const response=await fetch('/api/audit',{method:force?'POST':'GET'});const data=await response.json();if(!response.ok)throw new Error(data.error||'Audit failed');
    await renderAudit(data);if(!quiet&&force)toast(`Public crawl checked ${data.pagesChecked} pages and found ${data.issuesCount} review items.`);
  }catch(error){$('#crawl-note').textContent=error.message;if(!quiet)toast(`Crawl failed: ${error.message}`)}
- finally{button.disabled=false;button.textContent='Re-crawl 40 pages';issueList.classList.remove('is-auditing');}
+ finally{button.disabled=false;button.textContent='Re-crawl 100 pages';issueList.classList.remove('is-auditing');}
 }
 
 $('#keyword-search').addEventListener('input',renderKeywords);$('#keyword-sort').addEventListener('change',renderKeywords);

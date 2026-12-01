@@ -9,7 +9,7 @@ loadEnv();
 const HOST = 'www.winntus.com';
 const BASE = `https://${HOST}`;
 const PORT = Number(process.env.PORT || 4173);
-const MAX_PAGES = 40;
+const MAX_PAGES = 100;
 const cache = new Map();
 const AUDIT_CACHE_FILE = resolve(ROOT, '.audit-cache.json');
 let auditPromise = null;
@@ -98,7 +98,7 @@ async function crawl() {
 }
 async function getAudit(force=false) {
   if(!force) {
-    try { const saved=JSON.parse(await readFile(AUDIT_CACHE_FILE,'utf8')); if(Date.now()-Date.parse(saved.checkedAt)<12*60*60*1000)return {...saved,cached:true}; } catch {}
+    try { const saved=JSON.parse(await readFile(AUDIT_CACHE_FILE,'utf8')); if(saved.maxPages===MAX_PAGES&&Date.now()-Date.parse(saved.checkedAt)<12*60*60*1000)return {...saved,cached:true}; } catch {}
   }
   if(auditPromise)return auditPromise;
   auditPromise=crawl().then(async data=>{await writeFile(AUDIT_CACHE_FILE,JSON.stringify(data),'utf8');return data;}).finally(()=>{auditPromise=null;});
