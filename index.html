@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5ee"><title>Winntus SEO Monitor</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#top" aria-label="Winntus SEO Monitor home"><span class="mark">W</span><span class="brand-copy"><b>Winntus</b><small>SEARCH INTELLIGENCE</small></span></a>
+      <div class="site-chip"><span class="site-pulse"></span><span><small>MONITORING</small><b>winntus.com</b></span><a href="https://www.winntus.com/" target="_blank" rel="noreferrer" aria-label="Open Winntus website">↗</a></div>
+      <p class="side-label">WORKSPACE</p>
+      <nav class="side-nav" aria-label="Dashboard sections">
+        <a class="side-link active" href="#top"><span class="nav-glyph">⌂</span>Overview</a>
+        <a class="side-link" href="#visibility"><span class="nav-glyph">⌁</span>Search visibility</a>
+        <a class="side-link" href="#rankings"><span class="nav-glyph">⌕</span>Keywords</a>
+        <a class="side-link" href="#crawl"><span class="nav-glyph">⌗</span>Site audit</a>
+      </nav>
+      <p class="side-label tools-label">DATA CONNECTIONS</p>
+      <a class="side-link" href="#setup"><span class="nav-glyph">◉</span>Connect data</a>
+      <div class="sidebar-spacer"></div>
+      <div class="side-status"><span class="status-orb"></span><span><b>Public data mode</b><small>Owner analytics not connected</small></span></div>
+      <div class="side-footer">Winntus SEO Monitor <span>·</span> Local workspace</div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar"><div class="crumbs"><span>Winntus</span><i>/</i><b>Overview</b></div><div class="top-actions"><span class="status" id="api-status">Checking sources…</span><button class="button primary" id="refresh"><span class="button-mark">↻</span> Refresh public data</button></div></header>
+      <main id="top">
+        <section class="hero">
+          <div class="hero-copy"><p class="hero-kicker"><span class="kicker-orb"></span> SEARCH VISIBILITY · INDIA / ENGLISH</p><h1>Know where<br>Winntus shows up.</h1><p class="hero-description">A clear view of public search estimates and technical site health. Exact visitors and enquiries require owner analytics access.</p><div class="hero-meta"><span class="hero-date-mark">◷</span> Snapshot <b id="hero-date">Dec 1, 2026</b><span class="meta-divider"></span><span>Modeled search data</span></div></div>
+          <div class="hero-signal" aria-label="Top three ranking examples"><div class="signal-orbit orbit-a"></div><div class="signal-orbit orbit-b"></div><div class="signal-core"><span>TOP 3</span><strong id="hero-top-three">2</strong><small>of <b id="hero-keyword-total">7</b> examples</small></div><div class="signal-caption"><i></i> Ranking examples in top 3</div><div class="signal-axis"><span>01</span><b></b><b></b><b></b><b></b><b></b><span>10+</span></div></div>
+          <a class="hero-link" href="https://www.winntus.com/" target="_blank" rel="noreferrer">View public website <span>↗</span></a>
+        </section>
+
+        <section class="notice"><span class="notice-mark">i</span><div><b>Estimates and measured data are different.</b><span> Search traffic, keywords and links are third-party estimates. The crawl checks public pages. Actual visits, Google clicks and leads need access to the owner’s Analytics and Search Console accounts.</span></div></section>
+
+        <section id="visibility" class="dashboard-section">
+          <div class="section-heading"><div><p class="eyebrow">01 / SEARCH ESTIMATES</p><h2>Search visibility</h2><p class="section-note">A modeled snapshot of Winntus’s organic footprint.</p></div><span class="source-tag" id="estimate-source">Data provider not configured</span></div>
+          <div class="metric-grid">
+            <article class="metric metric-traffic"><div class="metric-label"><span>Estimated organic visits</span><i class="metric-symbol">↗</i></div><div class="metric-value"><strong id="traffic">—</strong><span>/ month</span></div><small id="traffic-note">Requires DataForSEO API credentials</small><div class="metric-bottom"><span>ESTIMATED SEARCH TRAFFIC</span><span class="metric-dot"></span></div></article>
+            <article class="metric metric-keywords"><div class="metric-label"><span>Ranking keywords</span><i class="metric-symbol">⌕</i></div><div class="metric-value"><strong id="keywords">—</strong><span>terms</span></div><small>Third-party index · not Search Console</small><div class="metric-bottom"><span>ORGANIC DISCOVERABILITY</span><span class="metric-dot"></span></div></article>
+            <article class="metric metric-links"><div class="metric-label"><span>Backlinks</span><i class="metric-symbol">⤴</i></div><div class="metric-value"><strong id="backlinks">—</strong><span>links</span></div><small>Provider’s indexed link count</small><div class="metric-bottom"><span>EXTERNAL LINK PROFILE</span><span class="metric-dot"></span></div></article>
+            <article class="metric metric-domains"><div class="metric-label"><span>Referring domains</span><i class="metric-symbol">◎</i></div><div class="metric-value"><strong id="domains">—</strong><span>domains</span></div><small>Unique domains in provider index</small><div class="metric-bottom"><span>LINKING WEBSITES</span><span class="metric-dot"></span></div></article>
+          </div>
+        </section>
+
+        <section id="crawl" class="dashboard-section audit-section">
+          <div class="section-heading"><div><p class="eyebrow">02 / TECHNICAL HEALTH</p><h2>Public site audit</h2><p class="section-note">A live crawl of public pages, capped at 40 URLs.</p></div><button class="button secondary" id="run-audit"><span class="button-mark">⟳</span> Re-crawl 40 pages</button></div>
+          <div class="metric-grid compact">
+            <article class="metric audit-metric"><div class="metric-label"><span>Pages checked</span><i class="metric-symbol">▤</i></div><strong id="pages-checked">Loading…</strong><small>Same-domain public pages</small></article>
+            <article class="metric audit-metric"><div class="metric-label"><span>Review findings</span><i class="metric-symbol warning-symbol">!</i></div><strong id="issues-count">Loading…</strong><small id="crawl-note">Loading saved audit or crawling the public site.</small></article>
+            <article class="metric audit-metric speed-metric"><div class="metric-label"><span>PageSpeed · mobile</span><i class="metric-symbol">◴</i></div><strong id="psi-score">API key needed</strong><small id="psi-note">Add a PageSpeed API key for a fresh test; Google’s shared quota was exceeded on the last request.</small></article>
+          </div>
+        </section>
+
+        <section class="two-col dashboard-section">
+          <article id="rankings" class="panel ranking-panel"><div class="panel-head"><div><p class="eyebrow">03 / SEARCH DEMAND</p><h3>Organic rankings</h3><p class="section-note">Explore the sample queries and estimated positions.</p></div><span class="source-tag">Provider estimates</span></div>
+            <div class="keyword-controls"><input id="keyword-search" type="search" placeholder="Find a search term" aria-label="Search keywords"><div class="filter-group" role="group" aria-label="Filter keyword type"><button class="filter-chip active" data-keyword-filter="all" aria-pressed="true">All</button><button class="filter-chip" data-keyword-filter="brand" aria-pressed="false">Brand</button><button class="filter-chip" data-keyword-filter="generic" aria-pressed="false">Generic</button></div><select id="keyword-sort" aria-label="Sort keywords"><option value="traffic">Est. traffic</option><option value="position">Best position</option><option value="volume">Search volume</option></select></div>
+            <p class="result-count" id="keyword-count" aria-live="polite">Showing saved keyword examples</p><div class="table-wrap"><table><thead><tr><th>Keyword</th><th>Position</th><th>Searches / mo</th><th>Est. traffic</th><th>Rank updated</th></tr></thead><tbody id="keyword-rows"><tr><td colspan="5" class="empty">Set up DataForSEO to load ranking estimates.</td></tr></tbody></table></div>
+          </article>
+          <article class="panel issue-panel"><div class="panel-head"><div><p class="eyebrow">04 / PAGE FINDINGS</p><h3>Issues to review</h3><p class="section-note">Expand a category to see affected URLs.</p></div><span class="source-tag" id="crawl-time">Not run</span></div><label class="issue-filter-label" for="issue-search">FILTER CATEGORIES</label><input id="issue-search" class="issue-search" type="search" placeholder="Search titles, descriptions…"><div id="issue-list" class="issue-list"><p class="empty">Run the public site crawl to check accessible pages.</p></div></article>
+        </section>
+
+        <section id="setup" class="panel setup dashboard-section"><div><p class="eyebrow">05 / NEXT CONNECTIONS</p><h2>Bring in first-party data</h2><p class="section-note">The owner can authorize the sources that turn estimates into measured results.</p><div class="requirements">
+          <div><span class="step">01</span><span><b>Public checks</b><small>The app crawls accessible pages and can run PageSpeed checks without site credentials.</small></span><em>Available</em></div>
+          <div><span class="step">02</span><span><b>DataForSEO API login and password</b><small>Optional paid API for fresh modeled traffic, keyword and backlink estimates. Store credentials in local <code>.env</code>.</small></span><em>Optional</em></div>
+          <div><span class="step">03</span><span><b>Google Search Console permission</b><small>Owner access provides measured Google clicks, impressions, queries, page results and indexing data.</small></span><em>Owner access</em></div>
+          <div><span class="step">04</span><span><b>Google Analytics 4 permission</b><small>Owner access provides measured sessions, channels and configured enquiry conversions.</small></span><em>Owner access</em></div>
+        </div></div><a class="button secondary" href="./README.md">Read setup guide <span>↗</span></a></section>
+        <footer class="main-footer"><span>WINNTUS SEO MONITOR</span><span>Public checks · Modeled search estimates · Owner data not connected</span></footer>
+      </main>
+    </div>
+  </div>
+  <div id="toast" role="status" class="toast"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
