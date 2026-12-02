@@ -117,6 +117,18 @@ function renderEstimates(data, { snapshot = false } = {}) {
   ).length;
   $('#hero-top-three').textContent = number(topThree);
   $('#hero-keyword-total').textContent = number(keywordData.length);
+  const rankBuckets = [
+    keywordData.filter((item) => Number(item.position) > 0 && Number(item.position) <= 3),
+    keywordData.filter((item) => Number(item.position) > 3 && Number(item.position) <= 10),
+    keywordData.filter((item) => Number(item.position) > 10 && Number(item.position) <= 20),
+    keywordData.filter((item) => Number(item.position) > 20),
+  ];
+  const rankedCount = rankBuckets.reduce((total, bucket) => total + bucket.length, 0);
+  document.querySelectorAll('.rank-segment').forEach((segment, index) => {
+    segment.style.width = rankedCount
+      ? `${(rankBuckets[index].length / rankedCount) * 100}%`
+      : '0%';
+  });
   $('#hero-date').textContent = data.capturedAt || data.checkedAt || 'Latest snapshot';
 }
 async function loadStatus() {
