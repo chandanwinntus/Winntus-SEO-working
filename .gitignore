@@ -1,3 +1,4 @@
 .env
 .audit-cache.json
+.provider-cache.json
 node_modules/

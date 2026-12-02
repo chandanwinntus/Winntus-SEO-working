@@ -9,7 +9,18 @@ A small local app that combines public website checks with optional third party 
 3. Run `npm start`.
 4. Open `http://127.0.0.1:4173` in your browser.
 
-No npm packages are required. The server listens only on your own computer and only fetches the fixed public site `https://www.winntus.com/`.
+The runtime server uses Node.js built-ins only. The server listens only on your own computer and only fetches the fixed public site `https://www.winntus.com/`. Development checks use npm packages listed in `devDependencies`.
+
+## Development checks
+
+Install the development tools once with `npm install`, then use:
+
+- `npm test` to run automated checks for robots.txt rules, metadata parsing, crawl limits, and provider failures.
+- `npm run lint` to run ESLint.
+- `npm run format` to format project files with Prettier.
+- `npm run format:check` to check formatting without changing files.
+
+The server is split into `crawler.mjs`, `providers/`, and `routes.mjs`. `server.mjs` loads configuration and wires those modules together.
 
 ## What works without a website account
 
